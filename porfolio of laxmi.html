@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laxmi Rajbhar | Portfolio</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0F172A;
+            color: #F8FAFC;
+            overflow-x: hidden;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0F172A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8B5CF6;
+            border-radius: 4px;
+        }
+
+        /* Glassmorphism Effect */
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Floating Circles Background */
+        .circle-bg {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #8B5CF6, #06B6D4);
+            filter: blur(80px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: float 10s infinite alternate ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-30px) scale(1.1); }
+        }
+
+        /* Custom Cursor Style (Optional toggle via script) */
+        .custom-cursor {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #06B6D4;
+            border-radius: 50%;
+            position: fixed;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: 9999;
+            transition: width 0.2s, height 0.2s;
+        }
+    </style>
+</head>
+<body class="selection:bg-purple-500 selection:text-white">
+
+    <div id="loader" class="fixed inset-0 bg-[#0F172A] z-50 flex flex-col justify-center items-center gap-4">
+        <div class="w-16 h-16 border-4 border-t-[#8B5CF6] border-r-[#06B6D4] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+        <p class="text-[#06B6D4] font-medium tracking-widest animate-pulse">LOADING...</p>
+    </div>
+
+    <div class="custom-cursor hidden md:block" id="cursor"></div>
+
+    <div class="circle-bg w-72 h-72 top-20 left-10"></div>
+    <div class="circle-bg w-96 h-96 bottom-20 right-10" style="animation-delay: -5s;"></div>
+
+    <nav class="sticky top-0 z-40 bg-[#0F172A]/80 backdrop-blur-md border-b border-slate-800 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-xl font-bold bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] bg-clip-text text-transparent">LR.</a>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#about" class="hover:text-[#06B6D4] transition-colors">About</a>
+                <a href="#skills" class="hover:text-[#06B6D4] transition-colors">Skills</a>
+                <a href="#projects" class="hover:text-[#06B6D4] transition-colors">Projects</a>
+                <a href="#education" class="hover:text-[#06B6D4] transition-colors">Education</a>
+                <a href="#achievements" class="hover:text-[#06B6D4] transition-colors">Achievements</a>
+                <a href="#contact" class="hover:text-[#06B6D4] transition-colors">Contact</a>
+            </div>
+            <button id="theme-toggle" class="p-2 rounded-full hover:bg-slate-800 text-slate-400 hover:text-white transition-colors">
+                <i class="fas fa-moon text-lg"></i>
+            </button>
+        </div>
+    </nav>
+
+    <header class="max-w-7xl mx-auto px-6 py-20 min-h-[calc(100vh-80px)] flex flex-col md:flex-row justify-between items-center gap-12">
+        <div class="flex-1 space-y-6 text-center md:text-left">
+            <h1 class="text-4xl md:text-6xl font-bold">Hi, I'm <span class="bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] bg-clip-text text-transparent">Laxmi Rajbhar</span></h1>
+            <h3 class="text-xl md:text-2xl font-semibold text-slate-300 h-8">
+                <span id="typing-text"></span><span class="animate-pulse text-[#06B6D4]">|</span>
+            </h3>
+            <p class="text-slate-400 max-w-lg">Building Skills. Creating Solutions. Growing Every Day.</p>
+            
+            <div class="flex flex-wrap justify-center md:justify-start gap-4 pt-4">
+                <a href="#contact" class="px-6 py-3 rounded-full bg-[#8B5CF6] hover:bg-[#7c4ee4] font-medium transition-transform transform hover:-translate-y-1 shadow-lg shadow-purple-500/20 flex items-center gap-2">
+                    <i class="fas fa-envelope"></i> Contact Me
+                </a>
+                <a href="#about" class="px-6 py-3 rounded-full border border-slate-700 hover:border-[#06B6D4] font-medium transition-transform transform hover:-translate-y-1 flex items-center gap-2 bg-slate-900/50">
+                    <i class="fas fa-user"></i> About Me
+                </a>
+                <a href="#" class="px-6 py-3 rounded-full border border-dashed border-[#06B6D4] text-[#06B6D4] hover:bg-[#06B6D4]/10 font-medium transition-colors flex items-center gap-2">
+                    <i class="fas fa-file-download"></i> Download Resume
+                </a>
+            </div>
+        </div>
+
+        <div class="flex-1 flex justify-center relative">
+            <div class="absolute inset-0 bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] rounded-full blur-2xl opacity-40 animate-pulse w-64 h-64 md:w-80 md:h-80 mx-auto"></div>
+            <div class="w-64 h-64 md:w-80 md:h-80 rounded-full border-4 border-[#8B5CF6] p-2 relative z-10 bg-[#0F172A]">
+                <img src= "C:\Users\Rohit\Downloads\WhatsApp Image 2026-06-22 at 10.08.52 PM.jpeg"alt="Laxmi Rajbhar" class="w-full h-full object-cover rounded-full filter grayscale hover:grayscale-0 transition-all duration-500">
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-user text-[#8B5CF6] mr-2"></i> About Me</h2>
+        <div class="grid md:grid-cols-3 gap-8 items-start">
+            
+            <div class="glass-card p-6 rounded-2xl border border-slate-700 shadow-xl transform hover:-translate-y-2 transition-all duration-300">
+                <div class="w-16 h-16 rounded-full bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] mb-6 flex items-center justify-center text-xl font-bold">LR</div>
+                <ul class="space-y-4 text-sm text-slate-300">
+                    <li class="flex items-center gap-3"><span class="text-xl">🎓</span> TY BSc IT Student</li>
+                    <li class="flex items-center gap-3"><span class="text-xl">💻</span> Learning Web Development</li>
+                    <li class="flex items-center gap-3"><span class="text-xl">🌱</span> Always Learning</li>
+                    <li class="flex items-center gap-3"><span class="text-xl">🚀</span> Future Entrepreneur</li>
+                </ul>
+            </div>
+
+            <div class="md:col-span-2 space-y-6">
+                <div class="glass-card p-6 rounded-2xl">
+                    <p class="text-slate-300 leading-relaxed mb-4">
+                        Hi! I'm <strong>Laxmi Rajbhar</strong>, a Third-Year BSc Information Technology student based in Mumbai. I am passionate about web development and enjoy learning new technologies. I am continuously improving my programming and problem-solving skills to build modern, production-ready, responsive websites.
+                    </p>
+                    <p class="text-slate-300 leading-relaxed">
+                        In the future, I aim to merge my technical foundations with business logic to start my own venture in the clothing industry while scaling heights as a technology professional.
+                    </p>
+                </div>
+                
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-[#06B6D4]">
+                    <h4 class="text-lg font-semibold text-[#06B6D4] mb-2">🎯 Career Objective</h4>
+                    <p class="text-sm text-slate-400">To begin my career as a web developer where I can apply my technical knowledge, learn from real-world projects, and continuously improve my skills while contributing to the success of the organization.</p>
+                </div>
+
+                <div class="text-center p-4 italic text-slate-400 border-t border-b border-slate-800">
+                    "Every expert was once a beginner. I believe in learning by building."
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-code text-[#06B6D4] mr-2"></i> Skills</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-6">
+            
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-purple-500/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-orange-500">🟧</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-[#8B5CF6] transition-colors">HTML5</h4>
+                        <span class="text-xs text-slate-400">Expertise</span>
+                    </div>
+                </div>
+                <div class="text-[#8B5CF6] text-sm">⭐⭐⭐⭐☆</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-cyan-500/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-blue-500">🟦</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-[#06B6D4] transition-colors">CSS3</h4>
+                        <span class="text-xs text-slate-400">Expertise</span>
+                    </div>
+                </div>
+                <div class="text-[#06B6D4] text-sm">⭐⭐⭐⭐☆</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-yellow-500/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-yellow-500">🟨</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-yellow-400 transition-colors">JavaScript</h4>
+                        <span class="text-xs text-slate-400">Basic</span>
+                    </div>
+                </div>
+                <div class="text-yellow-500 text-sm">⭐⭐⭐☆☆</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-indigo-500/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-purple-500">🟪</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-purple-400 transition-colors">Java</h4>
+                        <span class="text-xs text-slate-400">Core</span>
+                    </div>
+                </div>
+                <div class="text-purple-400 text-sm">⭐⭐⭐☆☆</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-green-500/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-green-500">🟩</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-green-400 transition-colors">PHP</h4>
+                        <span class="text-xs text-slate-400">Basic</span>
+                    </div>
+                </div>
+                <div class="text-green-400 text-sm">⭐⭐☆☆☆</div>
+            </div>
+
+            <div class="glass-card p-5 rounded-xl flex items-center justify-between transform hover:-translate-y-2 hover:shadow-lg hover:shadow-blue-400/10 transition-all duration-300 group">
+                <div class="flex items-center gap-3">
+                    <span class="text-2xl text-cyan-600">🐍</span>
+                    <div>
+                        <h4 class="font-medium group-hover:text-cyan-400 transition-colors">Python</h4>
+                        <span class="text-xs text-slate-400">Basic</span>
+                    </div>
+                </div>
+                <div class="text-cyan-400 text-sm">⭐⭐☆☆☆</div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="projects" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-folder-open text-[#8B5CF6] mr-2"></i> Projects</h2>
+        <div class="grid md:grid-cols-2 gap-8">
+            
+            <div class="glass-card rounded-2xl overflow-hidden group border border-slate-800 hover:border-purple-500/50 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="h-48 overflow-hidden relative bg-slate-900 flex items-center justify-center">
+                        <i class="fas fa-music text-6xl text-purple-500/30 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-xl font-semibold flex items-center justify-between">
+                            🎵 Music Website
+                            <span class="text-xs bg-purple-500/20 text-[#8B5CF6] px-2 py-1 rounded">UI/UX</span>
+                        </h3>
+                        <p class="text-sm text-slate-400">A responsive music website created featuring a modern and highly customizable layout for seamlessly browsing songs, artists, and personalized playlists.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">HTML5</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">CSS3</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-[#8B5CF6] hover:text-[#06B6D4] transition-colors group-hover:translate-x-1 transition-transform">
+                        View Project <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden group border border-slate-800 hover:border-cyan-500/50 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="h-48 overflow-hidden relative bg-slate-900 flex items-center justify-center">
+                        <i class="fas fa-laptop-code text-6xl text-cyan-500/30 group-hover:scale-110 transition-transform duration-500"></i>
+                    </div>
+                    <div class="p-6 space-y-4">
+                        <h3 class="text-xl font-semibold flex items-center justify-between">
+                            🌐 Portfolio Website
+                            <span class="text-xs bg-cyan-500/20 text-[#06B6D4] px-2 py-1 rounded">Live</span>
+                        </h3>
+                        <p class="text-sm text-slate-400">A high-performance responsive personal portfolio website showcasing academic records, operational skills, and frontend animations flawlessly.</p>
+                        <div class="flex flex-wrap gap-2 pt-2">
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">HTML5</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">CSS3</span>
+                            <span class="text-xs bg-slate-800 text-slate-300 px-3 py-1 rounded-full">JavaScript</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 pt-0">
+                    <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-[#06B6D4] hover:text-[#8B5CF6] transition-colors group-hover:translate-x-1 transition-transform">
+                        View Project <i class="fas fa-arrow-right text-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="education" class="max-w-3xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-graduation-cap text-[#06B6D4] mr-2"></i> Education</h2>
+        <div class="relative border-l-2 border-slate-800 ml-4 md:ml-32 space-y-12">
+            
+            <div class="relative pl-8 group">
+                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-800 group-hover:bg-[#8B5CF6] transition-colors duration-300 border-4 border-[#0F172A]"></div>
+                <div class="absolute left-[-120px] top-0 hidden md:block text-sm text-slate-400 font-medium">Completed</div>
+                <div class="glass-card p-5 rounded-xl">
+                    <h3 class="text-lg font-semibold text-white">🏫 Schooling (SSC)</h3>
+                    <p class="text-sm text-slate-400 mt-1">General School Education Curriculum with focused baseline excellence.</p>
+                </div>
+            </div>
+
+            <div class="relative pl-8 group">
+                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-800 group-hover:bg-[#06B6D4] transition-colors duration-300 border-4 border-[#0F172A]"></div>
+                <div class="absolute left-[-120px] top-0 hidden md:block text-sm text-slate-400 font-medium">Completed</div>
+                <div class="glass-card p-5 rounded-xl">
+                    <h3 class="text-lg font-semibold text-white">🏫 Higher Secondary (HSC)</h3>
+                    <p class="text-sm text-slate-400 mt-1">Specialized Higher Secondary Framework establishing core concepts.</p>
+                </div>
+            </div>
+
+            <div class="relative pl-8 group">
+                <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-[#8B5CF6] border-4 border-[#0F172A] animate-pulse"></div>
+                <div class="absolute left-[-120px] top-0 hidden md:block text-sm text-[#8B5CF6] font-semibold">Currently</div>
+                <div class="glass-card p-5 rounded-xl border-l-2 border-[#8B5CF6]">
+                    <h3 class="text-lg font-semibold text-white">🎓 BSc IT (Third Year)</h3>
+                    <p class="text-sm text-[#06B6D4] font-medium mt-1">University of Mumbai</p>
+                    <p class="text-xs text-slate-400 mt-2">Deepening grasp over Information Architecture, Web Systems, Databases, and Software Engineering methodologies.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="achievements" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800 bg-slate-900/20">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-trophy text-[#8B5CF6] mr-2"></i> Achievements</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-[#8B5CF6] shrink-0">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-1">Learning Web Development</h4>
+                    <p class="text-xs text-slate-400">Consistently writing clean codebase and applying responsive design philosophies across web elements.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-cyan-500/10 flex items-center justify-center text-[#06B6D4] shrink-0">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-1">College Technical Projects</h4>
+                    <p class="text-xs text-slate-400">Actively crafting fully structural dynamic models inside academia schedules to stay sharp.</p>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-purple-500/10 flex items-center justify-center text-[#8B5CF6] shrink-0">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-white mb-1">Improving Problem Solving</h4>
+                    <p class="text-xs text-slate-400">Regularly training logic paths through Java, PHP core structural logic algorithms daily.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contact" class="max-w-7xl mx-auto px-6 py-20 border-t border-slate-800">
+        <h2 class="text-3xl font-bold mb-12 text-center"><i class="fas fa-paper-plane text-[#06B6D4] mr-2"></i> Contact Me</h2>
+        <div class="grid md:grid-cols-2 gap-12">
+            
+            <div class="space-y-6">
+                <h3 class="text-xl font-semibold text-white">Let's connect and build something awesome together!</h3>
+                <p class="text-sm text-slate-400">Feel free to drop a line if you have opportunities, technical questions or startup thoughts.</p>
+                
+                <div class="space-y-4 pt-4">
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-11 h-11 bg-slate-800 flex items-center justify-center rounded-xl text-[#06B6D4]"><i class="fas fa-envelope"></i></div>
+                        <div><span class="text-xs text-slate-500 block">Email</span><a href="mailto:youremail@example.com" class="text-sm hover:text-[#06B6D4]">youremail@example.com</a></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-11 h-11 bg-slate-800 flex items-center justify-center rounded-xl text-[#8B5CF6]"><i class="fas fa-phone"></i></div>
+                        <div><span class="text-xs text-slate-500 block">Phone</span><p class="text-sm">+91 XXXXX XXXXX</p></div>
+                    </div>
+                    <div class="flex items-center gap-4 text-slate-300">
+                        <div class="w-11 h-11 bg-slate-800 flex items-center justify-center rounded-xl text-[#06B6D4]"><i class="fas fa-map-marker-alt"></i></div>
+                        <div><span class="text-xs text-slate-500 block">Location</span><p class="text-sm">Mumbai, Maharashtra, India</p></div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-6">
+                    <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-[#8B5CF6] transition-colors rounded-full flex items-center justify-center text-white"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="#" class="w-10 h-10 bg-slate-800 hover:bg-[#06B6D4] transition-colors rounded-full flex items-center justify-center text-white"><i class="fab fa-github"></i></a>
+                </div>
+            </div>
+
+            <form class="glass-card p-6 rounded-2xl space-y-4 border border-slate-700" onsubmit="event.preventDefault(); alert('Message sent successfully! 🎉');">
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Your Name</label>
+                    <input type="text" value="Laxmi Rajbhar" readonly class="w-full bg-slate-900 border border-slate-800 focus:border-[#8B5CF6] outline-none text-sm p-3 rounded-lg text-slate-300">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Your Email</label>
+                    <input type="email" placeholder="example@email.com" required class="w-full bg-slate-900 border border-slate-800 focus:border-[#8B5CF6] outline-none text-sm p-3 rounded-lg">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-400 mb-1">Message</label>
+                    <textarea rows="4" placeholder="Hi Laxmi, let's collaborate..." required class="w-full bg-slate-900 border border-slate-800 focus:border-[#8B5CF6] outline-none text-sm p-3 rounded-lg"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-[#8B5CF6] to-[#06B6D4] hover:opacity-90 py-3 rounded-lg font-medium transition-opacity">Send Message</button>
+            </form>
+
+        </div>
+    </section>
+
+    <footer class="border-t border-slate-800 text-center py-8 text-sm text-slate-500 max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p>&copy; 2026 Laxmi Rajbhar. All Rights Reserved.</p>
+        <p class="flex items-center gap-1">Made with <i class="fas fa-heart text-red-500 animate-pulse"></i> & code.</p>
+    </footer>
+
+    <button id="back-to-top" class="fixed bottom-6 right-6 w-10 h-10 bg-[#8B5CF6] rounded-full hidden flex items-center justify-center text-white shadow-lg shadow-purple-500/20 cursor-pointer hover:bg-[#7c4ee4] transition-all transform hover:-translate-y-1 z-40">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Loading screen fade-out
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            loader.style.opacity = '0';
+            setTimeout(() => loader.style.display = 'none', 500);
+        });
+
+        // Typing Effect Functionality
+        const words = ["BSc IT Student", "Aspiring Web Developer", "Future Entrepreneur"];
+        let wordIndex = 0;
+        let charIndex = 0;
+        let currentWord = '';
+        let isDeleting = false;
+        const typingSpeed = 100;
+        const targetElement = document.getElementById('typing-text');
+
+        function type() {
+            if (wordIndex === words.length) wordIndex = 0;
+            currentWord = words[wordIndex];
+
+            if (isDeleting) {
+                charIndex--;
+            } else {
+                charIndex++;
+            }
+
+            targetElement.textContent = currentWord.substring(0, charIndex);
+
+            let delay = typingSpeed;
+            if (isDeleting) delay /= 2;
+
+            if (!isDeleting && charIndex === currentWord.length) {
+                delay = 1500; // Wait at end of string
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                wordIndex++;
+                delay = 500;
+            }
+
+            setTimeout(type, delay);
+        }
+        document.addEventListener('DOMContentLoaded', () => setTimeout(type, 1000));
+
+        // Smooth Custom Cursor (Updates with mouse movement)
+        const cursor = document.getElementById('cursor');
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // Show Back to Top Button on scroll
+        const topBtn = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                topBtn.style.display = 'flex';
+            } else {
+                topBtn.style.display = 'none';
+            }
+        });
+        topBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Simple Toggle for Dark/Light theme logic visual cue
+        const toggleBtn = document.getElementById('theme-toggle');
+        toggleBtn.addEventListener('click', () => {
+            alert("Light mode features can be wired natively via Tailwind toggles easily. Staying in premium dark mode layout right now!");
+        });
+    </script>
+</body>
+</html>
